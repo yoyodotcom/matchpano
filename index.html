@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Pano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Art Match</p>
+        <h1>Find galleries by category, niche, and level.</h1>
+      </section>
+
+      <div class="app-layout">
+        <div class="content-column">
+          <section class="wizard panel" id="wizard">
+            <div class="wizard-head">
+              <div>
+                <p class="section-label">Questionnaire</p>
+                <h2>Choose your match profile</h2>
+              </div>
+              <div id="progress-text" class="progress-text"></div>
+            </div>
+
+            <div class="progress-track">
+              <span id="progress-bar" class="progress-bar"></span>
+            </div>
+
+            <div id="question-stage" class="question-stage"></div>
+
+            <div id="wizard-controls" class="wizard-controls"></div>
+          </section>
+
+          <section class="panel result-shell" id="results-shell">
+            <div class="wizard-head">
+              <div>
+                <p class="section-label">Matches</p>
+                <h2>Your gallery selection</h2>
+              </div>
+              <p id="results-summary" class="panel-note"></p>
+            </div>
+
+            <div id="result-stats" class="result-stats"></div>
+            <div id="results" class="results-grid"></div>
+          </section>
+        </div>
+
+        <aside class="panel map-panel" aria-label="Neighborhood gallery map">
+          <div class="map-head">
+            <div>
+              <p class="section-label">Neighborhood</p>
+              <h2>Map nearby galleries</h2>
+            </div>
+            <button id="locate-button" class="icon-button" type="button" aria-label="Use my location" title="Use my location">◎</button>
+          </div>
+
+          <form id="visitor-location-form" class="location-form">
+            <input id="visitor-location-input" type="search" autocomplete="street-address" placeholder="Your address or place" />
+            <button class="control-button control-button-strong" type="submit">Map</button>
+          </form>
+
+          <p id="map-status" class="panel-note">Enter your place to see matched galleries around you.</p>
+          <iframe
+            id="gallery-map"
+            class="gallery-map"
+            title="Google map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div id="map-list" class="map-list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="./data/galleries-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

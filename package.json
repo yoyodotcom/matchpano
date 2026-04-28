@@ -1,0 +1,10 @@
+{
+  "name": "matchpano",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "node ./scripts/build-pages.mjs",
+    "extract": "python3 ./scripts/extract_pano.py"
+  }
+}
